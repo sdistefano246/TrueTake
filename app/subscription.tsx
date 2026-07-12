@@ -1,0 +1,2 @@
+import { Body, Button, Card, Screen, Title } from '@/components/UI';
+export default function Subscription(){return <Screen><Title>DoseDone Plus</Title><Card><Body>Proposed price: $4.99/month or $39.99/year.</Body><Body>Plus unlocks unlimited medications, 90-day history, caregiver alerts, and up to three caregivers.</Body><Button title="PURCHASE — STORE BILLING CONNECTION REQUIRED" disabled/><Button title="RESTORE PURCHASES — BILLING CONNECTION REQUIRED" kind="secondary" disabled/></Card></Screen>}

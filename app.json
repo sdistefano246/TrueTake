@@ -1,0 +1,42 @@
+{
+  "expo": {
+    "name": "DoseDone",
+    "slug": "dosedone",
+    "scheme": "dosedone",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.dosedone.app"
+    },
+    "android": {
+      "package": "com.dosedone.app",
+      "permissions": [
+        "POST_NOTIFICATIONS",
+        "VIBRATE"
+      ]
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-notifications",
+        {
+          "defaultChannel": "dose-reminders"
+        }
+      ],
+      "expo-secure-store"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "14a95faa-c169-4904-9e1f-62919952d50a"
+      }
+    },
+    "owner": "dosedone"
+  }
+}
