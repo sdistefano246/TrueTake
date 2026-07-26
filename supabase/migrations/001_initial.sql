@@ -28,5 +28,5 @@ create policy push_tokens_own on public.push_tokens for all using(auth.uid()=use
 create policy subscriptions_own_read on public.subscriptions for select using(auth.uid()=user_id);
 create policy notification_prefs_own on public.notification_preferences for all using(auth.uid()=user_id) with check(auth.uid()=user_id);
 
-create or replace function public.handle_new_user() returns trigger language plpgsql security definer set search_path=public as $$begin insert into public.profiles(id,display_name) values(new.id,coalesce(new.raw_user_meta_data->>'display_name','DoseDone User')); insert into public.notification_preferences(user_id) values(new.id); return new; end;$$;
+create or replace function public.handle_new_user() returns trigger language plpgsql security definer set search_path=public as $$begin insert into public.profiles(id,display_name) values(new.id,coalesce(new.raw_user_meta_data->>'display_name','TrueTake User')); insert into public.notification_preferences(user_id) values(new.id); return new; end;$$;
 create trigger on_auth_user_created after insert on auth.users for each row execute function public.handle_new_user();

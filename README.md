@@ -1,6 +1,6 @@
-# DoseDone Production Source Starter
+# TrueTake Production Source Starter
 
-DoseDone is a React Native + Expo + TypeScript production starter based on the DoseDone developer specification.
+TrueTake is a React Native + Expo + TypeScript production starter based on the TrueTake developer specification.
 
 ## What is implemented
 - Expo Router native app structure
@@ -63,4 +63,4 @@ eas submit --platform android --profile production
 ```
 
 ## Safety positioning
-DoseDone provides reminders and recordkeeping only. It does not diagnose, treat, or provide medication or dosing advice. DoseDone cannot verify that medication was taken. Never infer a missed dose from an unconfirmed reminder.
+TrueTake provides reminders and recordkeeping only. It does not diagnose, treat, or provide medication or dosing advice. TrueTake cannot verify that medication was taken. Never infer a missed dose from an unconfirmed reminder.

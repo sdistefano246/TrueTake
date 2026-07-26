@@ -1,18 +1,20 @@
 {
   "expo": {
-    "name": "DoseDone",
-    "slug": "dosedone",
-    "scheme": "dosedone",
+    "name": "TrueTake",
+    "slug": "truetake",
+    "scheme": "truetake",
     "version": "1.0.0",
     "orientation": "portrait",
     "userInterfaceStyle": "automatic",
-    "newArchEnabled": true,
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.dosedone.app"
+      "bundleIdentifier": "com.sylviadistefano.truetake",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
-      "package": "com.dosedone.app",
+      "package": "com.truetake.app",
       "permissions": [
         "POST_NOTIFICATIONS",
         "VIBRATE"
@@ -26,7 +28,8 @@
           "defaultChannel": "dose-reminders"
         }
       ],
-      "expo-secure-store"
+      "expo-secure-store",
+      "@react-native-community/datetimepicker"
     ],
     "experiments": {
       "typedRoutes": true
