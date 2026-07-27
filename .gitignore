@@ -1,6 +1,7 @@
 .expo/
 node_modules/
 .env
+.playwright-mcp/
 *.jks
 *.p8
 *.p12
