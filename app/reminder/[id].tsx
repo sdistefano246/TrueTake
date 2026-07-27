@@ -1,17 +1,29 @@
+import { useEffect } from 'react';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Body, Button, Card, Screen, Title } from '@/components/UI';
 import { useAppStore } from '@/store/AppStore';
 import { timeLabel } from '@/lib/date';
 import { getReminderPlan, intensityLabel } from '@/lib/persistentMode';
+import { speakReminder, stopSpeaking } from '@/lib/speech';
 
 export default function Reminder() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
-  const { name, meds, schedules, doses, record, largeText } = useAppStore();
+  const { name, meds, schedules, doses, record, largeText, speechLanguage } = useAppStore();
   const dose = doses.find((item) => item.id === id);
+  const schedule = dose ? schedules.find((item) => item.id === dose.scheduleId) : undefined;
+  const medication = schedule ? meds.find((item) => item.id === schedule.medicationId) : undefined;
 
-  if (!dose) {
+  useEffect(() => {
+    if (dose && dose.currentStatus !== 'taken' && schedule && medication) {
+      speakReminder(speechLanguage, medication.label, schedule.reminderIntensity);
+    }
+    return () => stopSpeaking();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [dose?.id, dose?.currentStatus, speechLanguage]);
+
+  if (!dose || !schedule || !medication) {
     return (
       <Screen>
         <ScrollView contentContainerStyle={s.scrollContent}>
@@ -23,8 +35,6 @@ export default function Reminder() {
   }
 
   const doseId = dose.id;
-  const schedule = schedules.find((item) => item.id === dose.scheduleId)!;
-  const medication = meds.find((item) => item.id === schedule.medicationId)!;
 
   if (dose.currentStatus === 'taken') {
     return (

@@ -3,6 +3,7 @@ export type PurchaseProductId = 'plus_monthly' | 'plus_yearly';
 export type DoseStatus = 'upcoming' | 'due' | 'unconfirmed' | 'taken' | 'skipped' | 'unsure' | 'paused';
 export type DoseEventType = 'created' | 'due' | 'reminder_sent' | 'taken' | 'snoozed' | 'skipped' | 'unsure' | 'corrected' | 'escalation_sent';
 export type ReminderIntensity = 'gentle' | 'supportive' | 'persistent';
+export type SpeechLanguage = 'en' | 'ar';
 export type ReminderStage = { offsetMinutes: number; title: string; body: string; stage: number };
 export type Medication = { id: string; ownerId: string; label: string; notes?: string | null; active: boolean; archivedAt?: string | null };
 export type Schedule = {

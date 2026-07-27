@@ -3,10 +3,12 @@ import { useRouter } from 'expo-router';
 import { Body, Button, Card, Screen, Title } from '@/components/UI';
 import { useAppStore } from '@/store/AppStore';
 import { REMINDER_INTENSITY_COPY } from '@/lib/persistentMode';
-import type { ReminderIntensity } from '@/types';
+import { SPEECH_LANGUAGE_COPY } from '@/lib/speech';
+import type { ReminderIntensity, SpeechLanguage } from '@/types';
 import { colors } from '@/theme';
 
 const choices: ReminderIntensity[] = ['gentle', 'supportive', 'persistent'];
+const languageChoices: SpeechLanguage[] = ['en', 'ar'];
 
 export default function Settings() {
   const router = useRouter();
@@ -17,6 +19,8 @@ export default function Settings() {
     setHighContrast,
     reminderIntensity,
     setReminderIntensity,
+    speechLanguage,
+    setSpeechLanguage,
     resetDemo,
   } = useAppStore();
 
@@ -60,6 +64,29 @@ export default function Settings() {
                   {copy.title}
                 </Text>
                 <Text style={s.choiceBody}>{copy.description}</Text>
+              </Pressable>
+            );
+          })}
+        </Card>
+
+        <Card>
+          <Title>Reminder voice language</Title>
+          <Body>TrueTake reads the reminder aloud in this language when you open it.</Body>
+          {languageChoices.map(choice => {
+            const copy = SPEECH_LANGUAGE_COPY[choice];
+            const selected = choice === speechLanguage;
+            return (
+              <Pressable
+                key={choice}
+                accessibilityRole="radio"
+                accessibilityState={{ checked: selected }}
+                onPress={() => setSpeechLanguage(choice)}
+                style={[s.choice, selected && s.selected]}
+              >
+                <Text style={s.choiceTitle}>
+                  {selected ? '✓ ' : ''}
+                  {copy.title}
+                </Text>
               </Pressable>
             );
           })}

@@ -1,11 +1,12 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
-import type { DoseEvent, DoseInstance, Entitlement, Medication, PurchaseProductId, ReminderIntensity, Schedule } from '@/types';
+import type { DoseEvent, DoseInstance, Entitlement, Medication, PurchaseProductId, ReminderIntensity, Schedule, SpeechLanguage } from '@/types';
 import { localDateKey } from '@/lib/date';
 import { uuid } from '@/lib/ids';
 import { cancelNotifications, schedulePersistentSequence, scheduleSnooze } from '@/lib/notifications';
 
 const DEFAULT_INTENSITY: ReminderIntensity = 'persistent';
+const DEFAULT_SPEECH_LANGUAGE: SpeechLanguage = 'en';
 
 type MedicationUpdate = {
   label: string;
@@ -27,6 +28,8 @@ type Store = {
   highContrast: boolean;
   setLargeText: (v: boolean) => void;
   setHighContrast: (v: boolean) => void;
+  speechLanguage: SpeechLanguage;
+  setSpeechLanguage: (v: SpeechLanguage) => void;
   entitlement: Entitlement;
   plusProductId: PurchaseProductId | null;
   purchasePlus: (productId: PurchaseProductId) => Promise<void>;
@@ -67,6 +70,7 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
   const [reminderIntensity, setIntensity] = useState<ReminderIntensity>(DEFAULT_INTENSITY);
   const [largeText, setLT] = useState(false);
   const [highContrast, setHC] = useState(false);
+  const [speechLanguage, setSL] = useState<SpeechLanguage>(DEFAULT_SPEECH_LANGUAGE);
   const [entitlement, setEntitlementState] = useState<Entitlement>('free');
   const [plusProductId, setPlusProductId] = useState<PurchaseProductId | null>(null);
 
@@ -82,6 +86,7 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
         setIntensity(x.reminderIntensity || DEFAULT_INTENSITY);
         setLT(!!x.largeText);
         setHC(!!x.highContrast);
+        setSL(x.speechLanguage === 'ar' ? 'ar' : DEFAULT_SPEECH_LANGUAGE);
         setEntitlementState(x.entitlement === 'plus' ? 'plus' : 'free');
         setPlusProductId(x.plusProductId || null);
       }
@@ -102,17 +107,19 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
           reminderIntensity,
           largeText,
           highContrast,
+          speechLanguage,
           entitlement,
           plusProductId,
         }),
       );
     }
-  }, [ready, name, meds, schedules, doses, events, reminderIntensity, largeText, highContrast, entitlement, plusProductId]);
+  }, [ready, name, meds, schedules, doses, events, reminderIntensity, largeText, highContrast, speechLanguage, entitlement, plusProductId]);
 
   const setName = (v: string) => setNameState(v);
   const setReminderIntensity = (v: ReminderIntensity) => setIntensity(v);
   const setLargeText = (v: boolean) => setLT(v);
   const setHighContrast = (v: boolean) => setHC(v);
+  const setSpeechLanguage = (v: SpeechLanguage) => setSL(v);
 
   async function purchasePlus(productId: PurchaseProductId) {
     // Simulated store round-trip — replace with a real store SDK call when billing is wired up.
@@ -329,6 +336,7 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
     setIntensity(DEFAULT_INTENSITY);
     setLT(false);
     setHC(false);
+    setSL(DEFAULT_SPEECH_LANGUAGE);
     setEntitlementState('free');
     setPlusProductId(null);
   }
@@ -348,6 +356,8 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
       highContrast,
       setLargeText,
       setHighContrast,
+      speechLanguage,
+      setSpeechLanguage,
       entitlement,
       plusProductId,
       purchasePlus,
@@ -359,7 +369,7 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
       record,
       resetDemo,
     }),
-    [ready, name, meds, schedules, doses, events, reminderIntensity, largeText, highContrast, entitlement, plusProductId],
+    [ready, name, meds, schedules, doses, events, reminderIntensity, largeText, highContrast, speechLanguage, entitlement, plusProductId],
   );
 
   return <C.Provider value={value}>{children}</C.Provider>;
